@@ -246,8 +246,14 @@
     ["bArrive", "bDepart", "bGuests"].forEach(function (i) { document.getElementById(i).addEventListener("change", update); });
     update();
     document.getElementById("bookBtn").addEventListener("click", function () {
+      // Straight to the message, after a short availability check.
       var cur = current();
-      go("#/book/" + c.id + qs({ arrive: cur.arrive, depart: cur.depart, guests: cur.guests, resort: q.resort }));
+      this.disabled = true;
+      var ov = document.createElement("div");
+      ov.className = "checking"; ov.setAttribute("role", "status");
+      ov.innerHTML = '<div class="spinner"></div><p>Checking availability</p><small>' + esc(c.name) + " · " + fmtDate(cur.arrive) + "</small>";
+      document.body.appendChild(ov);
+      setTimeout(function () { ov.remove(); go("#/message"); }, 2000);
     });
     main.querySelectorAll("[data-photo]").forEach(function (b) {
       b.addEventListener("click", function () { openViewer(c, +b.getAttribute("data-photo"), b); });
@@ -294,57 +300,6 @@
   var tx = null;
   V.el.addEventListener("touchstart", function (e) { tx = e.touches[0].clientX; }, { passive: true });
   V.el.addEventListener("touchend", function (e) { if (tx === null) return; var dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); tx = null; });
-
-  /* ---------- BOOKING ---------- */
-  function renderBook(id, q) {
-    var c = chaletById[id];
-    if (!c) return renderHome({});
-    var r = resortById[c.resort];
-    var t = trip(q);
-    if (t.guests > c.guests) t.guests = c.guests;
-    var p = priceLines(c, t);
-    if (p.n < 1) { var x = parseISO(t.arrive); x.setDate(x.getDate() + 7); t.depart = iso(x); p = priceLines(c, t); }
-
-    main.innerHTML =
-      '<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="#/chalet/' + c.id + qs({ arrive: t.arrive, depart: t.depart, guests: t.guests, resort: q.resort }) + '">← Back to ' + esc(c.name) + "</a></nav>" +
-      '<div class="bk"><div>' +
-        "<h1>Request your stay</h1>" +
-        '<p class="lead">Tell us who is coming. Your host will call within the hour to arrange the chef, ski passes and your arrival.</p>' +
-        '<form class="form" id="bookForm" novalidate autocomplete="on">' +
-          '<div><label for="fFirst">First name</label><input id="fFirst" name="given-name" autocomplete="given-name" required></div>' +
-          '<div><label for="fLast">Last name</label><input id="fLast" name="family-name" autocomplete="family-name" required></div>' +
-          '<div class="full"><label for="fEmail">Email</label><input id="fEmail" type="email" name="email" autocomplete="email" required></div>' +
-          '<div class="full"><label for="fPhone">Phone</label><input id="fPhone" type="tel" name="tel" autocomplete="tel" required></div>' +
-          '<div class="full" id="fErr" aria-live="polite"></div>' +
-          '<div class="full"><button class="btn" type="submit" id="confirmBtn">Confirm booking</button></div>' +
-          '<p class="full privacy">No payment is taken now. Your details stay on this device.</p>' +
-        "</form></div>" +
-        '<aside class="summary"><img src="' + c.card + '" alt="' + esc(c.photos[0].alt) + '"><div class="s-in">' +
-          '<div class="where">' + esc(r.name) + "</div><h2>" + esc(c.name) + "</h2>" +
-          '<ul class="lines"><li><span>Arrival</span><span>' + fmtDate(t.arrive) + "</span></li><li><span>Departure</span><span>" + fmtDate(t.depart) + "</span></li><li><span>Guests</span><span>" + t.guests + "</span></li></ul>" +
-          linesHTML(p) + "</div></aside>" +
-      "</div></div>";
-
-    var form = document.getElementById("bookForm");
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var bad = Array.prototype.filter.call(form.querySelectorAll("input"), function (i) { return !i.checkValidity() || !i.value.trim(); });
-      if (bad.length) {
-        document.getElementById("fErr").innerHTML = '<p class="warn">' + (bad[0].id === "fEmail" ? "Please enter a valid email address." : "Please fill in every field.") + "</p>";
-        bad[0].focus();
-        return;
-      }
-      // Nothing is sent anywhere. Show the availability check, then the final page.
-      document.getElementById("confirmBtn").disabled = true;
-      var ov = document.createElement("div");
-      ov.className = "checking"; ov.setAttribute("role", "status");
-      ov.innerHTML = '<div class="spinner"></div><p>Checking availability</p><small>' + esc(c.name) + " · " + fmtDate(t.arrive) + "</small>";
-      document.body.appendChild(ov);
-      setTimeout(function () { ov.remove(); go("#/message"); }, 2000);
-    });
-    headerOver(false);
-    setNav("chalets");
-  }
 
   /* ---------- MESSAGE ---------- */
   var snowStop = null;
@@ -432,15 +387,27 @@
   })();
 
   /* ---------- router ---------- */
+  var mem = 0; // fallback when sessionStorage is unavailable
+  function pages(n) {
+    try {
+      if (n === undefined) return parseInt(sessionStorage.getItem("ma-pages") || "0", 10) || 0;
+      sessionStorage.setItem("ma-pages", String(n));
+    } catch (e) { if (n === undefined) return mem; mem = n; }
+  }
   function route() {
     if (snowStop) { snowStop(); snowStop = null; }
     document.body.classList.remove("night");
     document.title = "Maison Altière · Chalets in the French Alps";
     closeViewer();
     var h = parseHash(), p = h.parts;
-    if (p[0] === "chalet" && p[1]) renderChalet(p[1], h.q);
-    else if (p[0] === "book" && p[1]) renderBook(p[1], h.q);
-    else if (p[0] === "message") renderMessage();
+    // After five pages of browsing, the next page is the message.
+    if (p[0] !== "message" && p[0] !== "book") {
+      var seen = pages() + 1;
+      if (seen >= 6) { history.replaceState(null, "", "#/message"); p = ["message"]; }
+      else pages(seen);
+    }
+    if (p[0] === "message" || p[0] === "book") { pages(0); renderMessage(); }
+    else if (p[0] === "chalet" && p[1]) renderChalet(p[1], h.q);
     else if (p[0] === "resorts" || p[0] === "services" || p[0] === "contact") renderInfo(p[0]);
     else renderHome(h.q, h.q.s);
     if (!h.q.s && p[0] !== "resorts") window.scrollTo(0, 0);
