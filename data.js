@@ -178,7 +178,7 @@ window.SITE={
    "guests": 10,
    "area": 310,
    "lift": 50,
-   "week": 58000,
+   "week": 19300,
    "clean": 1200,
    "desc": [
     "Altitude 1850 is a contemporary chalet of glass and blond pine, on the Jardin Alpin in Courchevel. Skis go on at the door.",
@@ -263,7 +263,7 @@ window.SITE={
    "guests": 10,
    "area": 340,
    "lift": 150,
-   "week": 38000,
+   "week": 12700,
    "clean": 850,
    "desc": [
     "Set on a rise above the frozen Isère, Les Glaciers is a timber house built around its views. The living room is walled in glass on three sides, so the snowfields seem to come right up to the sofas.",
@@ -356,7 +356,7 @@ window.SITE={
    "guests": 12,
    "area": 520,
    "lift": 800,
-   "week": 42000,
+   "week": 14000,
    "clean": 950,
    "desc": [
     "La Grande Cordée is a lodge-scale chalet of whole logs and stone floors, above Megève on the Rochebrune side. It is built for large families and long dinners.",
@@ -449,7 +449,7 @@ window.SITE={
    "guests": 10,
    "area": 300,
    "lift": 350,
-   "week": 27500,
+   "week": 9200,
    "clean": 750,
    "desc": [
     "Le Lac Gelé stands beside a small lake in the Méribel forest. On still evenings, its lit windows are reflected in the ice.",
@@ -541,7 +541,7 @@ window.SITE={
    "guests": 12,
    "area": 330,
    "lift": 30,
-   "week": 34000,
+   "week": 11300,
    "clean": 900,
    "desc": [
     "Lodge Noir is a low black chalet at the top of Val Thorens, designed to glow from inside like a lantern on the snow.",
@@ -625,7 +625,7 @@ window.SITE={
    "guests": 8,
    "area": 210,
    "lift": 600,
-   "week": 13600,
+   "week": 4500,
    "clean": 500,
    "desc": [
     "Les Aiguilles is a traditional Savoyard chalet at Les Praz, with carved balconies and a deep roof facing the Drus and the Aiguille Verte.",
@@ -717,7 +717,7 @@ window.SITE={
    "guests": 8,
    "area": 190,
    "lift": 100,
-   "week": 16900,
+   "week": 5600,
    "clean": 550,
    "desc": [
     "Cime Noire is a modern take on the mountain hut: a black timber house with a grass roof, sitting low against the snow under the Grande Motte.",
@@ -809,7 +809,7 @@ window.SITE={
    "guests": 10,
    "area": 280,
    "lift": 200,
-   "week": 14500,
+   "week": 4800,
    "clean": 600,
    "desc": [
     "Les Pins Clairs is a Tyrolean-style chalet in pale spruce, finished by local carpenters. Every room smells faintly of fresh wood.",
@@ -885,7 +885,7 @@ window.SITE={
    "guests": 9,
    "area": 220,
    "lift": 400,
-   "week": 11200,
+   "week": 3700,
    "clean": 500,
    "desc": [
     "Les Rondins is a true log chalet on the edge of Plagne Centre, with knotty pine on every wall and a stone chimney rising through the middle of the house.",
@@ -977,7 +977,7 @@ window.SITE={
    "guests": 8,
    "area": 160,
    "lift": 300,
-   "week": 9800,
+   "week": 3300,
    "clean": 450,
    "desc": [
     "A black log chalet in the old style, Le Vieux Mélèze has thick timber walls, small deep windows and a roof heavy with snow from December to April.",
@@ -1069,7 +1069,7 @@ window.SITE={
    "guests": 8,
    "area": 200,
    "lift": 150,
-   "week": 10900,
+   "week": 3600,
    "clean": 450,
    "desc": [
     "Le Belvédère sits at the edge of the plateau, where Les Deux Alpes looks out over the Romanche valley. Its name is its best feature: the view.",
@@ -1161,7 +1161,7 @@ window.SITE={
    "guests": 6,
    "area": 140,
    "lift": 250,
-   "week": 8400,
+   "week": 2800,
    "clean": 400,
    "desc": [
     "Le Triangle is an A-frame chalet in the forest below Avoriaz. In heavy snow years it disappears up to its eaves.",
