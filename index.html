@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maison Altière · Chalets in the French Alps</title>
+<meta name="description" content="Luxury chalets in the French Alps, chosen one by one.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141414'/%3E%3Cpath d='M6 23 L13 11 L17 17 L20 13 L26 23Z' fill='%23f6f2ea'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-in">
+    <a class="wordmark" href="#/" aria-label="Maison Altière, home">Maison <span>Altière</span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
+    <nav class="main-nav" id="mainNav" aria-label="Main">
+      <a href="#/" data-nav="chalets">Chalets</a>
+      <a href="#/resorts" data-nav="resorts">Resorts</a>
+      <a href="#/services" data-nav="services">Services</a>
+      <a href="#/contact" data-nav="contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"></main>
+
+<footer class="site-footer" id="siteFooter">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div class="wordmark foot-mark">Maison <span>Altière</span></div>
+        <p class="foot-tag">Chalets in the French Alps, chosen one by one.</p>
+      </div>
+      <div class="foot-cols">
+        <div><h3>Destinations</h3><p>Savoie · Haute-Savoie · Isère</p></div>
+        <div><h3>Concierge</h3><p>Seven days a week, 8 am to 10 pm</p></div>
+      </div>
+    </div>
+    <details class="credits">
+      <summary>Photography credits</summary>
+      <div id="credits"></div>
+    </details>
+    <p class="foot-legal">© 2026 Maison Altière</p>
+  </div>
+</footer>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <div class="viewer-top">
+    <span id="viewerCount"></span>
+    <button class="viewer-close" id="viewerClose" aria-label="Close">Close ✕</button>
+  </div>
+  <figure class="viewer-fig">
+    <img id="viewerImg" alt="">
+    <figcaption id="viewerCap"></figcaption>
+  </figure>
+  <button class="viewer-nav prev" id="viewerPrev" aria-label="Previous photo"><span>‹</span> Previous</button>
+  <button class="viewer-nav next" id="viewerNext" aria-label="Next photo">Next <span>›</span></button>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
