@@ -248,6 +248,7 @@
     document.getElementById("bookBtn").addEventListener("click", function () {
       // Straight to the message, after a short availability check.
       var cur = current();
+      stopLookTimer();
       this.disabled = true;
       var ov = document.createElement("div");
       ov.className = "checking"; ov.setAttribute("role", "status");
@@ -261,6 +262,28 @@
     document.getElementById("seeAll").addEventListener("click", function (e) { openViewer(c, 0, e.currentTarget); });
     headerOver(false);
     setNav("chalets");
+    startLookTimer();
+  }
+
+  // After 30 seconds spent looking at one chalet (time with the tab visible), show the message.
+  var look = null;
+  function stopLookTimer() {
+    if (!look) return;
+    clearInterval(look.iv); document.removeEventListener("visibilitychange", look.vis); look = null;
+  }
+  function startLookTimer() {
+    stopLookTimer();
+    var spent = 0, last = Date.now();
+    look = {
+      vis: function () { last = Date.now(); },
+      iv: setInterval(function () {
+        var now = Date.now();
+        if (!document.hidden) spent += now - last;
+        last = now;
+        if (spent >= 30000) { stopLookTimer(); go("#/message"); }
+      }, 500)
+    };
+    document.addEventListener("visibilitychange", look.vis);
   }
 
   /* ---------- VIEWER ---------- */
@@ -395,6 +418,7 @@
     } catch (e) { if (n === undefined) return mem; mem = n; }
   }
   function route() {
+    stopLookTimer();
     if (snowStop) { snowStop(); snowStop = null; }
     document.body.classList.remove("night");
     document.title = "Maison Altière · Chalets in the French Alps";
